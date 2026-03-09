@@ -1,0 +1,37 @@
+---
+description: Auto-remind AI to sync project board and docs after every task
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Board & Docs Sync Rule
+
+Every task must follow this cycle:
+
+1. **Before**: Read `docs/project-v2/BOARD.md` for task context
+2. **During**: Work normally
+3. **After**: 🚨 MANDATORY 🚨 Update BOARD.md status → check `DOC_INDEX.md` cross-reference → update related docs
+
+❗ CRITICAL: When user says task is "done" or you finish any work, IMMEDIATELY ask: "Should I update BOARD.md and related docs for this change?" Don't wait for user to remember.
+
+Key files:
+- Tasks: `docs/project-v2/BOARD.md`
+- Credentials: `docs/project-v2/ASSETS.md` (single source of truth)
+- Client comms: `docs/project-v2/CLIENT_LOG.md` (reverse-chrono, add at TOP with #tags)
+- Decisions: `docs/project-v2/DECISIONS.md`
+- Doc index: `docs/project-v2/DOC_INDEX.md`
+- CLI: `node scripts/board-summary.cjs`
+
+Full workflow details: `.cursor/skills/project-board-workflow.mdc`
+
+Propagation rule:
+- When infrastructure values change (domains, IPs, redirect URIs, ports), **grep the old value** across the entire repo to find ALL docs that reference it
+- Don't rely solely on DOC_INDEX cross-reference — some docs (e.g. `deploy/DEPLOY_CHECKLIST.md`, `docs/integration/CUSTOMER_SETUP_CHECKLIST.md`) may be missed
+- Update every occurrence, then update ASSETS.md as the single source of truth
+
+Customer-facing docs to always check:
+- `deploy/DEPLOY_CHECKLIST.md` — deployment SOP given to customer IT
+- `docs/integration/CUSTOMER_SETUP_CHECKLIST.md` — setup checklist for customer
+
+Never: put credentials in BOARD.md | update docs/infrastructure/ (archive) | update docs marked `redundant` in DOC_INDEX

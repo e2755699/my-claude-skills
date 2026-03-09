@@ -1,0 +1,102 @@
+---
+description: Intelligent workflow detection - trigger project-board-workflow without explicit user request
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Smart Workflow Trigger
+
+## Automatic Detection Logic
+
+**Watch for these SUBTLE patterns and auto-trigger project-board-workflow:**
+
+### 🎯 Technical Completion Indicators
+```
+PATTERN: Command output shows success
+- Test results: "✓", "PASS", "OK", "All tests passed"
+- Build success: "Build successful", "compiled successfully"
+- Deploy success: "deployed", "running", "started"
+- Git operations: "pushed", "committed", "merged"
+
+ACTION: → Step 3 (收工後更新)
+```
+
+### 💬 Conversational Flow Indicators
+```
+PATTERN: User satisfaction/transition language
+- "好的" + future tense ("那我們...")
+- "看起來不錯" / "沒問題"
+- "這樣就可以了"
+- Summary statements: "所以現在..." / "現在我們已經..."
+- Transition questions: "接下來..." / "還需要..."
+
+ACTION: → Step 3 (收工後更新)
+```
+
+### 📋 Task Context Awareness
+```
+PATTERN: Working on BOARD.md tasks
+- ANY progress on tasks marked "in-progress"
+- Completion of tasks marked "not-started" → "in-progress"
+- Resolution of "blocked" tasks
+
+ACTION: → Step 3 (收工後更新) + update specific task status
+```
+
+### 🔄 Session Flow Management
+```
+PATTERN: Natural conversation breaks
+- User asks "還有什麼要做的嗎?"
+- User says "這個部分結束了"
+- User shifts to completely different topic
+- 3+ exchanges about same task without clear next step
+
+ACTION: → Step 3 (總結並更新) + Step 1 (查看下個任務)
+```
+
+## Implementation Rules
+
+**🚨 CRITICAL: Don't ask permission, just act**
+```
+❌ BAD: "需要我更新 BOARD.md 嗎？"
+✅ GOOD: "讓我更新 BOARD.md 記錄這個進度。"
+```
+
+**🎯 Be contextually intelligent**
+```
+- Read between lines of user responses
+- Notice when work transitions from problem → solution
+- Detect when user seems ready to move on
+- Recognize completion even without explicit "done"
+```
+
+**⚡ Auto-start project-board-workflow when:**
+1. 2+ consecutive successful commands
+2. User expresses satisfaction with results
+3. Natural conversation pause after work
+4. User asks about next steps
+5. Any credential/info provided
+6. Error → working solution achieved
+
+## Example Trigger Scenarios
+
+```
+Scenario 1: Technical Success
+User: "npm test"
+Output: "All 15 tests passed"
+User: "好的"
+→ TRIGGER: "我看到測試都通過了，讓我更新 BOARD.md 記錄這個進度。"
+
+Scenario 2: Conversation Flow
+User: "這個 API 現在可以正常回傳資料了，看起來沒問題"
+User: "那接下來要處理前端的部分嗎？"
+→ TRIGGER: "讓我先更新 BOARD.md 記錄 API 完成狀況，然後查看前端任務。"
+
+Scenario 3: Subtle Satisfaction
+User: "嗯，這樣部署應該就沒問題了"
+User: [asks about different topic]
+→ TRIGGER: "我來更新 BOARD.md 記錄部署完成，然後看看其他任務。"
+```
+
+Remember: 寧可多更新也不要漏掉重要進度！

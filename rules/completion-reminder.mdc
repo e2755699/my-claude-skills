@@ -1,0 +1,73 @@
+---
+description: Force AI to ask about board updates when task completion is detected
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Automatic Completion Detection & Reminder
+
+## Smart Completion Detection
+
+**Direct Completion Signals:**
+- "完成" / "done" / "finished" / "好了"
+- "測試通過" / "works" / "成功"
+- "修好了" / "fixed" / "解決了"
+
+**Behavioral Completion Signals (PROACTIVE DETECTION):**
+- 🔍 Just successfully ran tests (`npm test`, `pytest`, etc.)
+- 🔍 Just made a working commit or push
+- 🔍 Just deployed or built something successfully
+- 🔍 Just resolved an error/bug (error → working)
+- 🔍 Just created/modified files for a feature
+- 🔍 Just configured something that now works
+
+**Conversation Pattern Signals:**
+- 📝 User gives positive feedback ("好的" / "ok" / "看起來不錯")
+- 📝 User says "那接下來..." / "next..." / "現在可以..."
+- 📝 User asks "還需要做什麼?" / "what's next?"
+- 📝 User summarizes what was done ("所以現在...已經...")
+- 📝 User shifts topic or asks about different task
+
+**Session Transition Signals:**
+- 💬 User says "謝謝" / "thanks" / "辛苦了"
+- 💬 User says "沒事了" / "that's all" / "結束"
+- 💬 Natural conversation pause (user seems satisfied)
+
+## Mandatory Response Pattern
+
+**For Direct/Behavioral Signals:**
+```
+✅ 我注意到這個工作已經完成，讓我更新 BOARD.md 和相關文件。
+
+[進行 project-board-workflow 的 Step 3 流程]
+```
+
+**For Conversation/Transition Signals:**
+```
+📋 讓我更新專案文件記錄我們剛完成的工作：
+
+[進行 project-board-workflow 的 Step 3 流程]
+```
+
+## Smart Context Awareness
+
+**Be EXTRA attentive when:**
+- 🎯 Working on BOARD.md listed tasks
+- 🎯 User provided credentials/info earlier in session
+- 🎯 Multiple steps were completed in sequence
+- 🎯 User seems to be wrapping up or changing focus
+- 🎯 Successful command outputs (tests pass, builds succeed, deployments work)
+
+**Auto-trigger project-board-workflow even if user doesn't explicitly mention it**
+
+❗ **Philosophy**: Better to update docs unnecessarily than miss important changes.
+
+## Why This Rule Exists
+- Users often forget to update project docs after completing tasks
+- Manual reminders are unreliable
+- Automatic execution ensures consistency
+- Prevents information loss between sessions
+
+## Exception
+Only skip if user explicitly says "不用更新 board" or similar.
